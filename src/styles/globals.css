@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@tailwind utilities;
+
+/* المسار الخلفي */
+/* عرض الشريط */
+::-webkit-scrollbar {
+  width: 8px; /* يمكنك تعديل الحجم حسب الحاجة */
+}
+
+/* لون الخلفية (المسار) */
+::-webkit-scrollbar-track {
+  background: transparent; /* لون المسار الخلفي */
+}
+
+/* لون المقبض (الجزء المتحرك) */
+::-webkit-scrollbar-thumb {
+  background: #c2a76d; /* اللون الأحمر */
+  border-radius: 4px; /* لتنعيم الحواف */
+}
+
+
+.pharaonic-bg {
+  background-color: #000000;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(194, 167, 109, 0.05) 40px,
+    rgba(194, 167, 109, 0.05) 80px
+  );
+  position: relative;
+}
+
+.pharaonic-bg::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 120px;
+  color: #c2a76d;
+  opacity: 0.04;
+  width: 100%;
+  height: 100%;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-fade-out {
+  animation: fadeOut 0.4s ease-in forwards;
+}
